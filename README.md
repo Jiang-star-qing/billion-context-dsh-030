@@ -2,6 +2,8 @@
 
 <p align="center"><a href="./README.md">English</a> | <a href="./README.zh-CN.md">中文</a> | <a href="./README.ja.md">日本語</a> | <a href="./README.ko.md">한국어</a></p>
 
+> **Unofficial DSH 0.3 compatibility fork (branch `dsh-030-fit`).** Based on upstream `ranxianglei/billion-context`, it includes upstream open PRs #8701, #8730 and #8593 plus fork-only DSH 0.3 fixes (web route auth, `engines.dsh`, DeepSeek adapter header allowlist). See [FORK-NOTES.md](./FORK-NOTES.md) for scope, tested versions and limitations. Not affiliated with the upstream author.
+
 <p align="center"><strong>Context-compression plugin</strong> — <em>billion-context is all you need.</em></p>
 
 <p align="center"><sub>small context windows (100K is enough) · <em>5× fewer tokens</em> · month-long single sessions (billions of tokens) · high compression quality</sub></p>

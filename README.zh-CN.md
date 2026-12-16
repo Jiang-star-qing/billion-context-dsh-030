@@ -2,6 +2,8 @@
 
 <p align="center"><a href="./README.md">English</a> | <a href="./README.zh-CN.md">中文</a> | <a href="./README.ja.md">日本語</a> | <a href="./README.ko.md">한국어</a></p>
 
+> **非官方 DSH 0.3 兼容分支（`dsh-030-fit`）。** 基于上游 `ranxianglei/billion-context`，合入上游未合并的 PR #8701、#8730、#8593，并补上 DSH 0.3 兼容修复（Web 路由鉴权声明、`engines.dsh`、DeepSeek 适配器请求头白名单）。适用范围、实测版本和限制见 [FORK-NOTES.md](./FORK-NOTES.md)。非上游作者官方版本。
+
 <p align="center"><strong>上下文压缩插件</strong> — <em>billion-context is all you need。</em></p>
 
 <p align="center"><sub>小窗口（100k 上下文足矣）· <em>省 5 倍 token</em> · 超长会话（十亿级别单会话）· 高压缩质量</sub></p>
