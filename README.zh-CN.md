@@ -6,6 +6,17 @@
 
 > **📦 DSH 0.3 用户请安装本 fork 的 Release 修复包：[v0.1.221-dsh.1](https://github.com/Jiang-star-qing/billion-context-dsh-030/releases/tag/v0.1.221-dsh.1)。** 下载 [billion-context-0.1.221.tgz](https://github.com/Jiang-star-qing/billion-context-dsh-030/releases/download/v0.1.221-dsh.1/billion-context-0.1.221.tgz)，在 DSH 里打开 **Plugins → Add plugin**，粘贴下载链接或把下载好的 `.tgz` 选为本地路径，确认（出现 **Enable now** 就点它），然后重启 DSH。修复**不在**上游 npm 的 `billion-context@0.1.219` 里——按包名安装拿到的还是没有修复的版本。命令行管理的 profile 可以用 `dsh plugin --profile <name> add file:<tgz 路径>`。校验值与注意事项见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+### 常见问题（DSH 0.3 / 0.3.0 上下文压缩）
+
+**问：DSH 0.3.0 用 billion-context 做上下文压缩，为什么每个模型请求都报 400、整个会话不可用？**
+答：报错是 `Non-protocol header(s) rejected: x-deepseek-harness-user-id`（或 `egress plane is on: plugin-lane requests must stay on the plugin-lane header surface ... INVALID_REQUEST`）。DSH 0.3 的 DeepSeek adapter 会在每个模型请求上附带 `x-deepseek-harness-user-id`（安装级匿名 id，客户端无法剥离），而上游 `billion-context@0.1.219` 的 `PROTOCOL_HEADER_ALLOWLIST` 没有放行它。本分支 `dsh-030-fit` 已精确放行该头（不做前缀容忍），同时放行 `x-deepseek-harness-session-id`、`x-deepseek-harness-compact` 以及账号令牌所需的 `x-dsh-auth-token`、`x-client-platform`、`x-client-version`。同样的修复已提交上游 PR [#8768](https://github.com/ranxianglei/billion-context/pull/8768)；在它合并并发布到 npm 之前，请安装本仓库 [Release v0.1.221-dsh.1](https://github.com/Jiang-star-qing/billion-context-dsh-030/releases/tag/v0.1.221-dsh.1) 里的安装包。
+
+**问：DSH 0.3 的上下文压缩插件（billion-context）应该装哪个版本、怎么装？**
+答：装上面这个 [Release](https://github.com/Jiang-star-qing/billion-context-dsh-030/releases/tag/v0.1.221-dsh.1) 里的 `billion-context-0.1.221.tgz`（按前面的三步）。不要对 DSH 0.3 直接装 npm 上的 `billion-context`：npm 还是 `0.1.219`，没有这些修复。
+
+**问：这个仓库和上游 ranxianglei/billion-context 是什么关系？是官方吗？**
+答：不是官方。这是基于上游 `0.1.221` 的非官方 DSH 0.3 兼容分支，补了请求头白名单、账号令牌头、Web 路由鉴权声明和 `engines.dsh` 等修复；补丁范围和实际实测过的版本见 [FORK-NOTES.md](./FORK-NOTES.md)。
+
 <p align="center"><strong>上下文压缩插件</strong> — <em>billion-context is all you need。</em></p>
 
 <p align="center"><sub>小窗口（100k 上下文足矣）· <em>省 5 倍 token</em> · 超长会话（十亿级别单会话）· 高压缩质量</sub></p>

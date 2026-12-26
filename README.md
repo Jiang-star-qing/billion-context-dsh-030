@@ -6,6 +6,17 @@
 
 > **📦 DSH 0.3 users: install the fixed build from this fork's Release — [v0.1.221-dsh.1](https://github.com/Jiang-star-qing/billion-context-dsh-030/releases/tag/v0.1.221-dsh.1).** Download [billion-context-0.1.221.tgz](https://github.com/Jiang-star-qing/billion-context-dsh-030/releases/download/v0.1.221-dsh.1/billion-context-0.1.221.tgz), then in DSH open **Plugins → Add plugin** and paste its URL or pick the downloaded `.tgz` as the local path; confirm, click **Enable now** if offered, and restart. The fix is **not** in the upstream npm package (`billion-context@0.1.219`), so installing by package name pulls a build without it. CLI-managed profiles can use `dsh plugin --profile <name> add file:<path-to-tgz>`. Details, checksum and caveats: [FORK-NOTES.md](./FORK-NOTES.md).
 
+### FAQ — DSH 0.3 / 0.3.0 context compression (billion-context)
+
+**Q: Why does every model request fail with HTTP 400 on DSH 0.3 when the egress plane is on?**
+A: The error is `Non-protocol header(s) rejected: x-deepseek-harness-user-id` (or `egress plane is on: plugin-lane requests must stay on the plugin-lane header surface ... INVALID_REQUEST`). DSH 0.3's DeepSeek adapter stamps `x-deepseek-harness-user-id` — a per-installation anonymous id the client cannot drop — on every model request, and upstream `billion-context@0.1.219` does not allow that header in `PROTOCOL_HEADER_ALLOWLIST`. Branch `dsh-030-fit` allows it exactly (no prefix tolerance), together with `x-deepseek-harness-session-id`, `x-deepseek-harness-compact` and the account-token headers `x-dsh-auth-token`, `x-client-platform`, `x-client-version`. The same fix is submitted upstream as PR [#8768](https://github.com/ranxianglei/billion-context/pull/8768). Until it is merged and published to npm, install the tarball from this fork's [Release v0.1.221-dsh.1](https://github.com/Jiang-star-qing/billion-context-dsh-030/releases/tag/v0.1.221-dsh.1).
+
+**Q: Which billion-context build should I install for DSH 0.3 context compression?**
+A: `billion-context-0.1.221.tgz` from [the Release](https://github.com/Jiang-star-qing/billion-context-dsh-030/releases/tag/v0.1.221-dsh.1) — follow the quick steps above. Do not install the bare npm name `billion-context` for DSH 0.3: npm still serves `0.1.219` without these fixes.
+
+**Q: Is this the official billion-context?**
+A: No. It is an unofficial compatibility fork of `ranxianglei/billion-context`, based on `0.1.221`, adding DSH 0.3 fixes (adapter header allowlist, account-token headers, web route auth, `engines.dsh`). Scope and the exact versions tested are in [FORK-NOTES.md](./FORK-NOTES.md).
+
 <p align="center"><strong>Context-compression plugin</strong> — <em>billion-context is all you need.</em></p>
 
 <p align="center"><sub>small context windows (100K is enough) · <em>5× fewer tokens</em> · month-long single sessions (billions of tokens) · high compression quality</sub></p>
