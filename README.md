@@ -4,6 +4,8 @@
 
 > **Unofficial DSH 0.3 compatibility fork (branch `dsh-030-fit`).** Based on upstream `ranxianglei/billion-context`, it includes upstream open PRs #8701, #8730 and #8593 plus fork-only DSH 0.3 fixes (web route auth, `engines.dsh`, DeepSeek adapter header allowlist). See [FORK-NOTES.md](./FORK-NOTES.md) for scope, tested versions and limitations. Not affiliated with the upstream author.
 
+> **📦 DSH 0.3 users: install the fixed build from this fork's Release — [v0.1.221-dsh.1](https://github.com/Jiang-star-qing/billion-context-dsh-030/releases/tag/v0.1.221-dsh.1).** Download [billion-context-0.1.221.tgz](https://github.com/Jiang-star-qing/billion-context-dsh-030/releases/download/v0.1.221-dsh.1/billion-context-0.1.221.tgz), then in DSH open **Plugins → Add plugin** and paste its URL or pick the downloaded `.tgz` as the local path; confirm, click **Enable now** if offered, and restart. The fix is **not** in the upstream npm package (`billion-context@0.1.219`), so installing by package name pulls a build without it. CLI-managed profiles can use `dsh plugin --profile <name> add file:<path-to-tgz>`. Details, checksum and caveats: [FORK-NOTES.md](./FORK-NOTES.md).
+
 <p align="center"><strong>Context-compression plugin</strong> — <em>billion-context is all you need.</em></p>
 
 <p align="center"><sub>small context windows (100K is enough) · <em>5× fewer tokens</em> · month-long single sessions (billions of tokens) · high compression quality</sub></p>
@@ -140,6 +142,23 @@ Pick by your client:
 
 ## Install
 
+### DSH 0.3 users — install this fork's Release first
+
+The DSH 0.3 compatibility fixes live in this fork's Release, not in upstream npm yet. Get [billion-context-0.1.221.tgz](https://github.com/Jiang-star-qing/billion-context-dsh-030/releases/download/v0.1.221-dsh.1/billion-context-0.1.221.tgz) (3,287,639 bytes; SHA-256 `36f51cb9966bc19865f3c0d879ec4128c0d19eae0dcd269a2391ef1675324f55`), then either:
+
+- **DSH desktop app (0.3.x):** **Plugins → Add plugin** → paste the URL above, or choose the downloaded `.tgz` as the local path → confirm → click **Enable now** if offered → restart DSH.
+- **CLI-managed profile** (`headless`, `web`, `tui`, ...):
+
+  ```bash
+  dsh plugin --profile <name> add file:<path-to-tgz>
+  ```
+
+  The `desktop` profile is managed exclusively by the app and the CLI refuses it — use **Add plugin** or the manual steps in [FORK-NOTES.md](./FORK-NOTES.md#build-and-install-from-source).
+- Do not install the bare npm name `billion-context` for DSH 0.3 — npm still serves 0.1.219 without these fixes; a plain git checkout has no `dist/` and will not load as a plugin.
+- GitHub Releases slow or blocked? Fetch the same asset through a mirror and use the local path.
+
+Scope, tested versions, rollback and the self-update caveat are in [FORK-NOTES.md](./FORK-NOTES.md). The instructions below (`npm install -g ...` and the generic plugin lanes) are the upstream project's, for other clients/tools.
+
 Linux / macOS — install with a user-level prefix (no `sudo`, no npm config
 changes, and `bili`'s self-update never hits permission errors):
 
@@ -215,7 +234,9 @@ skipping bili commands entirely:
   checkout has no published entry — pasting a GitHub address installs source
   without `dist/` and the bundle never loads) — same end state either way
   (pnpm into the profile, bundled patch layer mounted by dsh itself); remove
-  through the same channel. See the dsh section below.
+  through the same channel. See the dsh section below. **On DSH 0.3 with this
+  fork, install the Release tarball instead of the npm name** — see
+  "DSH 0.3 users" under Install above.
 - **opencode:** easiest is `bili plugin install opencode` (it picks the
   right entry form for your host version). Hand-install without bili (npm
   form only; a git checkout has no published entry):

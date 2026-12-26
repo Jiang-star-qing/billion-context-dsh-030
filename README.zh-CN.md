@@ -4,6 +4,8 @@
 
 > **非官方 DSH 0.3 兼容分支（`dsh-030-fit`）。** 基于上游 `ranxianglei/billion-context`，合入上游未合并的 PR #8701、#8730、#8593，并补上 DSH 0.3 兼容修复（Web 路由鉴权声明、`engines.dsh`、DeepSeek 适配器请求头白名单）。适用范围、实测版本和限制见 [FORK-NOTES.md](./FORK-NOTES.md)。非上游作者官方版本。
 
+> **📦 DSH 0.3 用户请安装本 fork 的 Release 修复包：[v0.1.221-dsh.1](https://github.com/Jiang-star-qing/billion-context-dsh-030/releases/tag/v0.1.221-dsh.1)。** 下载 [billion-context-0.1.221.tgz](https://github.com/Jiang-star-qing/billion-context-dsh-030/releases/download/v0.1.221-dsh.1/billion-context-0.1.221.tgz)，在 DSH 里打开 **Plugins → Add plugin**，粘贴下载链接或把下载好的 `.tgz` 选为本地路径，确认（出现 **Enable now** 就点它），然后重启 DSH。修复**不在**上游 npm 的 `billion-context@0.1.219` 里——按包名安装拿到的还是没有修复的版本。命令行管理的 profile 可以用 `dsh plugin --profile <name> add file:<tgz 路径>`。校验值与注意事项见 [FORK-NOTES.md](./FORK-NOTES.md)。
+
 <p align="center"><strong>上下文压缩插件</strong> — <em>billion-context is all you need。</em></p>
 
 <p align="center"><sub>小窗口（100k 上下文足矣）· <em>省 5 倍 token</em> · 超长会话（十亿级别单会话）· 高压缩质量</sub></p>
@@ -142,6 +144,23 @@ QQ群:
 
 ## 安装
 
+### DSH 0.3 用户 —— 请先装本 fork 的 Release 包
+
+DSH 0.3 的兼容修复目前只在本 fork 的 Release 里（上游 npm 还没发布）。先下载 [billion-context-0.1.221.tgz](https://github.com/Jiang-star-qing/billion-context-dsh-030/releases/download/v0.1.221-dsh.1/billion-context-0.1.221.tgz)（3,287,639 字节；SHA-256 `36f51cb9966bc19865f3c0d879ec4128c0d19eae0dcd269a2391ef1675324f55`），然后任选其一：
+
+- **DSH 桌面端（0.3.x）：** **Plugins → Add plugin** → 粘贴上面的下载链接，或选下载好的 `.tgz` 作本地路径 → 确认 → 出现 **Enable now** 就点 → 重启 DSH。
+- **命令行管理的 profile**（`headless`、`web`、`tui` 等）：
+
+  ```bash
+  dsh plugin --profile <name> add file:<tgz 的完整路径>
+  ```
+
+  `desktop` profile 由桌面 App 独占管理，CLI 会拒绝；请用 **Add plugin** 或 [FORK-NOTES.md](./FORK-NOTES.md) 里的手工步骤。
+- **别按包名 `billion-context` 装**：npm 上还是 0.1.219，没有这些修复；直接装 GitHub 源码也不行（没有 `dist/`，bundle 加载不出来）。
+- 下载慢或被墙：用 GitHub 镜像下载同一个 `billion-context-0.1.221.tgz`，再用本地路径安装。
+
+适用范围、实测版本、回滚和自更新说明见 [FORK-NOTES.md](./FORK-NOTES.md)。下面的内容是上游项目给其他客户端/工具的通用安装说明。
+
 Linux / macOS —— 指定用户级 prefix 安装(全程不需要 `sudo`，也不改你的 npm 配置，`bili` 自更新不会再遇到权限问题)：
 
 ```bash
@@ -183,7 +202,7 @@ bili plugin remove <client>     # 卸载(dsh 经同一通道移除;配置快照�
 
 客户端有自己的插件通道时,也可以原生安装、完全不用 bili 命令:
 
-- **dsh:** `dsh plugin --profile <name> add billion-context` 正是 `bili plugin install dsh` 按 profile 驱动的那条命令(仅 npm 形态;git checkout 没有已发布入口 —— 直接填 GitHub 地址装到的是没有 `dist/` 的源码,bundle 永远加载不出来)—— 两种走法终态一致(pnpm 装进 profile、patch 层由 dsh 自己挂载);经同一通道卸载。见下文 dsh 段。
+- **dsh:** `dsh plugin --profile <name> add billion-context` 正是 `bili plugin install dsh` 按 profile 驱动的那条命令(仅 npm 形态;git checkout 没有已发布入口 —— 直接填 GitHub 地址装到的是没有 `dist/` 的源码,bundle 永远加载不出来)—— 两种走法终态一致(pnpm 装进 profile、patch 层由 dsh 自己挂载);经同一通道卸载。见下文 dsh 段。（注意：DSH 0.3 用户在本 fork 上请使用上面 Release 的 `.tgz` 安装，不要装 npm 裸名 `billion-context` —— 见上文「DSH 0.3 用户」一节。）
 - **opencode:** 最省事是 `bili plugin install opencode`(它会按宿主版本选对入口形态)。不用 bili 手工安装(仅 npm 形态;git checkout 没有已发布入口):
   - **OpenCode 1.x** —— 把裸 npm 包名直接写进你真实配置的插件列表:`"plugin": ["billion-context"]`。包通过 `exports["./server"]` → `dist/agent/opencode-native.js` 暴露插件入口,opencode 用自己的 Npm.add 机制加载,插件自拉起的行为与 bili 安装的形态完全一致。
   - **OpenCode 2.x** —— 裸包名**不行**:2.x 走包的 `main` 字段(`dist/index.js`,是 CLI、没有插件定义)解析,模块加载失败(#3976)。正确写法是在一个目录里放一行重导出,再把配置的 `plugins` 列表指向这个目录:
